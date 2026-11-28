@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CareHub – Warranty claims and support</title>
+  <meta name="description" content="Check warranty, raise a claim and track repairs in English, Tamil and Hindi. Demo project." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="demo-bar">Demo project with sample data. Not connected to any real brand or customer records.</div>
+
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="CareHub home"><span class="logo-mark" aria-hidden="true"></span>CareHub</a>
+    <nav aria-label="Main">
+      <a href="#claim">Raise a claim</a>
+      <a href="#track">Track</a>
+      <a href="#centers">Service centers</a>
+      <a href="#faq">Help</a>
+    </nav>
+    <button class="btn btn-ghost" id="openChatTop" type="button">Chat with us</button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Check your warranty in ten seconds.</h1>
+        <p class="lead">Enter the serial number from your product label. If you are covered, we pick the product up from your door, repair it and bring it back.</p>
+        <ul class="hero-points">
+          <li>Free pickup and drop for products in warranty</li>
+          <li>Live status at every step, with a 3-day repair target</li>
+          <li>Support in English, Tamil and Hindi, any time</li>
+        </ul>
+      </div>
+
+      <div class="checker card" aria-labelledby="chk-title">
+        <h2 id="chk-title">Warranty check</h2>
+        <form id="warrantyForm" novalidate>
+          <label for="serial">Serial number</label>
+          <div class="row">
+            <input id="serial" name="serial" autocomplete="off" placeholder="e.g. MB2024A001" maxlength="20" />
+            <button class="btn" type="submit">Check</button>
+          </div>
+        </form>
+        <p class="hint">Try a sample:
+          <button type="button" class="chip" data-serial="MB2024A001">MB2024A001</button>
+          <button type="button" class="chip" data-serial="TV2024C007">TV2024C007</button>
+          <button type="button" class="chip" data-serial="AC2022H071">AC2022H071</button>
+        </p>
+        <div id="warrantyResult" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="band" aria-labelledby="how-title">
+      <h2 id="how-title">How a claim moves</h2>
+      <ol class="steps">
+        <li><strong>Register</strong><span>Tell us what is wrong and add a photo.</span></li>
+        <li><strong>Pickup</strong><span>A courier collects the product at your chosen slot.</span></li>
+        <li><strong>Service</strong><span>Technicians diagnose and repair with genuine parts.</span></li>
+        <li><strong>Repaired</strong><span>Quality check, then you get an SMS.</span></li>
+        <li><strong>Delivered</strong><span>Back at your door. Rate the service.</span></li>
+      </ol>
+    </section>
+
+    <!-- CLAIM -->
+    <section class="split" id="claim" aria-labelledby="claim-title">
+      <div>
+        <h2 id="claim-title">Raise a claim</h2>
+        <p class="muted">We check your warranty first. Out-of-warranty repairs are chargeable and you approve the estimate before work starts.</p>
+      </div>
+      <form class="card form" id="claimForm" novalidate>
+        <div class="field"><label for="c-serial">Serial number</label><input id="c-serial" name="serial" autocomplete="off" required /></div>
+        <div class="field"><label for="c-issue">What is the problem?</label><textarea id="c-issue" name="issue" rows="3" required placeholder="Example: screen shows green lines since yesterday"></textarea></div>
+        <div class="two">
+          <div class="field"><label for="c-name">Full name</label><input id="c-name" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="c-phone">Mobile number</label><input id="c-phone" name="phone" inputmode="numeric" maxlength="10" autocomplete="tel" required /></div>
+        </div>
+        <div class="field"><label for="c-pin">Pickup pincode</label><input id="c-pin" name="pincode" inputmode="numeric" maxlength="6" required /></div>
+        <div class="field">
+          <label for="c-photo">Photo of the problem (optional)</label>
+          <input id="c-photo" type="file" accept="image/*" />
+          <div id="photoResult" class="photo-result" aria-live="polite"></div>
+        </div>
+        <button class="btn btn-block" type="submit">Register claim</button>
+        <div id="claimResult" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- TRACK -->
+    <section class="split alt" id="track" aria-labelledby="track-title">
+      <div>
+        <h2 id="track-title">Track a claim</h2>
+        <p class="muted">Enter the claim ID from your SMS. Sample IDs (CLM-1001 is mid-repair, CLM-1002 is delivered): <button type="button" class="chip" data-claim="CLM-1001">CLM-1001</button> <button type="button" class="chip" data-claim="CLM-1002">CLM-1002</button></p>
+        <p class="muted small">Claims you register here move forward one step every minute in this demo, so you can watch the timeline update.</p>
+      </div>
+      <div class="card">
+        <form id="trackForm" class="row" novalidate>
+          <label class="sr" for="claimId">Claim ID</label>
+          <input id="claimId" placeholder="CLM-1001" autocomplete="off" />
+          <button class="btn" type="submit">Track</button>
+        </form>
+        <div id="trackResult" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- CENTERS -->
+    <section class="split" id="centers" aria-labelledby="centers-title">
+      <div>
+        <h2 id="centers-title">Find a service center</h2>
+        <p class="muted">Try 600017, 600040, 641002, 625001 or 560001.</p>
+      </div>
+      <div class="card">
+        <form id="centerForm" class="row" novalidate>
+          <label class="sr" for="pin">Pincode</label>
+          <input id="pin" inputmode="numeric" maxlength="6" placeholder="6-digit pincode" />
+          <button class="btn" type="submit">Search</button>
+        </form>
+        <div id="centerResult" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="band" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Common questions</h2>
+      <div class="faq">
+        <details><summary>What does the warranty cover?</summary><p>Manufacturing defects, internal component failure and display faults not caused by impact. Physical damage, liquid damage, unauthorized repair and cosmetic wear are not covered.</p></details>
+        <details><summary>Do I need my invoice?</summary><p>Yes. Keep the purchase invoice ready. The courier verifies it at pickup.</p></details>
+        <details><summary>How long does a repair take?</summary><p>Our target is 3 working days after the product reaches the service center.</p></details>
+        <details><summary>What if my warranty has expired?</summary><p>You can still get it repaired. We share an estimate first and start only after you approve it.</p></details>
+        <details><summary>Can I talk to a person?</summary><p>Yes. Open the chat and choose "Talk to an agent", or ask in your own words.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>CareHub demo</span>
+    <span>Sample data only. Photos are not stored in this demo.</span>
+  </footer>
+
+  <!-- CHAT WIDGET -->
+  <button class="chat-fab" id="chatFab" type="button" aria-label="Open support chat" aria-expanded="false" aria-controls="chatPanel">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+  <section class="chat" id="chatPanel" aria-label="Support chat" hidden>
+    <header class="chat-head">
+      <div><strong>CareHub assistant</strong><small id="chatMode">Replies in English, Tamil or Tanglish</small></div>
+      <button type="button" id="chatClose" aria-label="Close chat">&times;</button>
+    </header>
+    <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+    <div class="quick" id="chatQuick"></div>
+    <form class="chat-form" id="chatForm">
+      <label class="sr" for="chatInput">Message</label>
+      <input id="chatInput" autocomplete="off" placeholder="Type or use the mic" />
+      <button type="button" class="mic" id="micBtn" aria-label="Speak your message">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="btn" type="submit">Send</button>
+    </form>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
